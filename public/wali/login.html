@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Masuk ke Portal Wali Santri.">
+    <meta name="theme-color" content="#0f7a55">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="Wali Santri">
+    <title>Wali | Masuk</title>
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./icons/icon-192.png">
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./login.css">
+    <link rel="stylesheet" href="./pwa.css">
+    <script src="./api-config.js" defer></script>
+    <script src="./api.js" defer></script>
+    <script src="./input.js" defer></script>
+    <script src="./login.js" defer></script>
+    <script src="./pwa.js" defer></script>
+  </head>
+  <body class="login-page">
+    <main class="login-card">
+      <a class="login-brand" href="./index.html" aria-label="Wali, kembali ke beranda">
+        <span class="login-mark" aria-hidden="true">W</span>
+        <span>Portal Wali Santri</span>
+      </a>
+      <p class="login-eyebrow">SELAMAT DATANG KEMBALI</p>
+      <h1>Masuk ke akunmu</h1>
+      <p class="login-description">Gunakan akun wali yang terdaftar untuk melanjutkan.</p>
+
+      <form id="login-form">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+        >
+
+        <label for="password">Kata sandi</label>
+        <input
+          id="password"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+        >
+
+        <p id="login-message" class="login-message" role="alert" aria-live="polite"></p>
+        <button id="login-submit" class="login-submit" type="submit">Masuk</button>
+      </form>
+
+      <p class="login-footnote" id="login-footnote">
+        Belum punya akun? <a id="register-link" href="#" class="login-register-link">Daftar akun baru</a>
+      </p>
+
+      <form id="register-form" class="register-form" novalidate hidden>
+        <div class="register-head">
+          <h3>Buat akun wali baru</h3>
+          <div class="register-progress" aria-hidden="true">
+            <span class="register-dot is-active" data-step-dot="1">1</span>
+            <span class="register-line"></span>
+            <span class="register-dot" data-step-dot="2">2</span>
+            <span class="register-line"></span>
+            <span class="register-dot" data-step-dot="3">3</span>
+          </div>
+          <p class="register-step-label" id="register-step-label">Langkah 1 dari 3 — Data akun</p>
+        </div>
+
+        <div class="reg-step" data-step="1">
+          <label for="reg-name">Nama wali</label>
+          <input id="reg-name" name="reg-name" type="text" autocomplete="name" required maxlength="100">
+
+          <label for="reg-email">Email</label>
+          <input id="reg-email" name="reg-email" type="email" autocomplete="email" required maxlength="150">
+
+          <label for="reg-password">Kata sandi</label>
+          <input id="reg-password" name="reg-password" type="password" autocomplete="new-password" required minlength="8">
+
+          <label for="reg-password-confirm">Konfirmasi kata sandi</label>
+          <input id="reg-password-confirm" name="reg-password-confirm" type="password" autocomplete="new-password" required minlength="8">
+        </div>
+
+        <div class="reg-step" data-step="2" hidden>
+          <label for="reg-phone">No HP</label>
+          <input id="reg-phone" name="reg-phone" type="tel" inputmode="numeric" pattern="[0-9]+" data-numeric autocomplete="tel" required maxlength="20">
+
+          <label for="reg-address">Alamat</label>
+          <textarea id="reg-address" name="reg-address" rows="3" required maxlength="500"></textarea>
+        </div>
+
+        <div class="reg-step" data-step="3" hidden>
+          <label for="reg-bank">Nama bank</label>
+          <input id="reg-bank" name="reg-bank" type="text" required maxlength="100">
+
+          <label for="reg-account-number">No. rekening</label>
+          <input id="reg-account-number" name="reg-account-number" type="text" inputmode="numeric" pattern="[0-9]+" data-numeric required maxlength="50">
+
+          <label for="reg-account-name">Atas nama rekening</label>
+          <input id="reg-account-name" name="reg-account-name" type="text" required maxlength="100">
+        </div>
+
+        <p id="register-message" class="login-message" role="alert" aria-live="polite"></p>
+        <div class="register-actions">
+          <button id="register-back" class="login-secondary" type="button" hidden>Kembali</button>
+          <button id="register-next" class="login-submit" type="button">Lanjut</button>
+          <button id="register-submit" class="login-submit" type="submit" hidden>Daftar</button>
+        </div>
+        <p class="login-footnote register-login-switch">
+          Sudah punya akun? <a id="login-link" href="#" class="login-register-link">Masuk</a>
+        </p>
+      </form>
+      <a class="back-link" href="./index.html">Kembali ke beranda</a>
+    </main>
+  </body>
+</html>

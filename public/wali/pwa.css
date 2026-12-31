@@ -1,0 +1,146 @@
+.pwa-install-button {
+    position: fixed;
+    left: 50%;
+    bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    z-index: 60;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: max-content;
+    max-width: calc(100% - 32px);
+    padding: 12px 20px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--pr, #0f7a55);
+    color: var(--pt, #fff);
+    font: inherit;
+    font-weight: 700;
+    box-shadow: 0 12px 30px rgb(15 122 85 / 35%);
+    cursor: pointer;
+    opacity: 0;
+    transform: translate(-50%, 140%);
+    transition: transform 1.2s cubic-bezier(.22, 1, .36, 1), opacity 1.2s ease;
+    pointer-events: none;
+}
+
+.pwa-install-button.is-visible {
+    opacity: 1;
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+
+.pwa-install-button.pwa-install-button--fab {
+    left: auto;
+    right: 18px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    justify-content: center;
+    border-radius: 50%;
+    transform: translate(28px, 140%) scale(.55) rotate(-25deg);
+    transition:
+        transform 1.2s cubic-bezier(.34, 1.56, .64, 1),
+        opacity 1.2s ease;
+}
+
+.pwa-install-button.pwa-install-button--fab.is-visible {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+}
+
+.pwa-install-button.pwa-install-button--fab.is-visible::after {
+    content: '';
+    position: absolute;
+    inset: -4px;
+    border: 2px solid var(--pr, #0f7a55);
+    border-radius: 50%;
+    animation: pwa-fab-ping 2s ease-out infinite;
+}
+
+@keyframes pwa-fab-ping {
+    0% {
+        opacity: .55;
+        transform: scale(.85);
+    }
+
+    100% {
+        opacity: 0;
+        transform: scale(1.5);
+    }
+}
+
+.pwa-install-button svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+}
+
+.pwa-install-button--fab svg {
+    width: 24px;
+    height: 24px;
+}
+
+.pwa-install-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    place-items: center;
+    padding: 16px;
+    background: rgb(0 0 0 / 50%);
+}
+
+.pwa-install-dialog {
+    width: 100%;
+    max-width: 340px;
+    padding: 22px;
+    border: 1px solid var(--bd, #dde4e0);
+    border-radius: 16px;
+    background: var(--sf, #fff);
+    color: var(--tx, #14211c);
+}
+
+.pwa-install-dialog h3 {
+    margin: 0 0 8px;
+    font-size: 17px;
+}
+
+.pwa-install-dialog p {
+    margin: 0 0 10px;
+    color: var(--mu, #66756e);
+    font-size: 13px;
+}
+
+.pwa-install-dialog ul {
+    margin: 0 0 16px;
+    padding-left: 18px;
+    color: var(--mu, #66756e);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.pwa-install-dialog b {
+    color: var(--tx, #14211c);
+}
+
+.pwa-install-close {
+    width: 100%;
+    padding: 11px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--pr, #0f7a55);
+    color: var(--pt, #fff);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .pwa-install-button {
+        transition: none;
+    }
+
+    .pwa-install-button.pwa-install-button--fab.is-visible::after {
+        animation: none;
+    }
+}
